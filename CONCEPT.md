@@ -151,9 +151,13 @@ AST, граф импортов, классификация, правила-бл�
 
 ## Связь с другими репозиториями RRA
 
+Все репозитории — под [github.com/codemonstersteam](https://github.com/codemonstersteam/):
+
 - **`rationaldev`** — зонтичная концепция, оба критерия, каталоги I/O-маркеров.
 - **`rra-docs`** — критерий №2 как самостоятельный продукт; вызывается отсюда.
+  [github.com/codemonstersteam/rra-docs](https://github.com/codemonstersteam/rra-docs)
 - **`rra-audit-repo`** (этот репозиторий) — критерий №1 + точка входа + отчёт.
+  [github.com/codemonstersteam/rra-audit-repo](https://github.com/codemonstersteam/rra-audit-repo)
 
 ## Что дальше
 

@@ -28,7 +28,7 @@
 
 ## Фаза 0 — каркас (chore, 1 PR)
 
-- `go mod init github.com/<org>/rra-audit-repo`, Go 1.23+.
+- `go mod init github.com/codemonstersteam/rra-audit-repo`, Go 1.23+.
 - Раскладка: `cmd/rra/`, `internal/slice/<name>/`, `internal/io/` (I/O-объекты),
   `internal/domain/` (сообщения), `internal/lang/` (порт `LangModule` + Go-модуль).
 - CLI-роутер (stdlib `flag` + subcommand switch).
