@@ -12,15 +12,29 @@
 |--------|--------|
 | Каркас | done |
 | intent (`docs/intent.md`) | done |
-| Концепция | todo |
-| План разработки | todo |
-| Контракт + Gherkin (гейт) | todo |
-| Реализация | todo |
+| Концепция (`CONCEPT.md`) | done |
+| План (`PLAN.md`, `backlog.md`) | done |
+| Каркас кода (E0) | todo |
+| Контракт + Gherkin (E1, гейт) | todo |
+| Проектный пакет (E2) | todo |
+| Go-итерация S1–S5 (E3) | todo |
+| Языки TS/Python/Java (E4–E6) | todo |
 
 ## Следующий шаг
 
-Концепция и план разработки по образцу `rra-docs` (`CONCEPT.md` + `PLAN.md`),
-затем гейт program-design (контракт + карта отказов + Gherkin).
+E0 — каркас репозитория: `go mod init`, CLI-роутер, порт `LangModule`, CI.
+Ветка `chore/scaffold`. Подробности — `PLAN.md` фаза 0 и `backlog.md`.
+
+## Принятые решения
+
+- Один внешний вход = одна CLI-подкоманда = один slice. Проходы B/C критерия №1
+  — флаг-расширения `iograph` (`--semantic`, `--vs-spec`), поздними тикетами.
+- Движок язык-агностичен; язык-специфика (AST-парсер + каталоги) — за портом
+  логики `LangModule`. Порядок языков: Go → TS → Python → Java.
+- Проход A для Go — на уровне `go/parser` (без `go/types`/`go list`); скрытые
+  зависимости через интерфейсы уходят в проход B (LLM).
+- I/O изолирован в `RepoStore` / `LLMClient` / `DocsAuditor` / `ReportSink`.
+  `rra-docs` вызывается через `DocsAuditor` (subprocess).
 
 ## Фрейм работы с агентом
 
