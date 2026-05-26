@@ -47,7 +47,8 @@
 
 - `api-specification/cli.md` — подкоманды `graph` / `iograph` (+`--semantic`,
   `--vs-spec`) / `audit` (+`--docs-only`), флаги `--lang`, `--format`,
-  `--config`, `--out`, коды возврата `0/1/2`.
+  `--config`, `--out`, `--llm-provider`, `--llm-base-url`, `--llm-model`, коды
+  возврата `0/1/2`.
 - `api-specification/report.schema.json` — классификация модулей, жёсткие/мягкие
   нарушения с `file:line` и цитатой, класс «расхождение со спекой», секция
   критерия №2 (из `rra-docs-another`), метаданные прогона.
@@ -95,7 +96,7 @@
 | Объект | Скрывает | Контракт |
 |---|---|---|
 | `RepoStore` | ФС/git | `ReadSources(AuditTarget) -> ([]SourceFile, error)`, `Clone(url) -> (AuditTarget, error)` |
-| `LLMClient` | Anthropic API | `Classify(ModulePrompt) -> (Verdict, error)` |
+| `LLMClient` | LLM: Anthropic native / OpenAI-совм. (ADR 0001) | `Classify(ModulePrompt) -> (Verdict, error)` |
 | `DocsAuditor` | subprocess `rra-docs-another` | `Audit(AuditTarget) -> (DocsReport, error)` |
 | `ReportSink` | stdout/файл | `Write(Report) -> error` |
 

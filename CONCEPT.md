@@ -144,9 +144,17 @@ AST, граф импортов, классификация, правила-бл�
 | I/O-объект | Зависимость (скрыта внутри) | Используют |
 |---|---|---|
 | `RepoStore` | ФС / git (clone, чтение исходников) | все |
-| `LLMClient` | Anthropic API | проходы B, C |
+| `LLMClient` | LLM (Anthropic native / OpenAI-совместимый) | проходы B, C |
 | `DocsAuditor` | subprocess `rra-docs-another` (или импорт как библиотеки) | `audit` |
 | `ReportSink` | stdout / файл | все |
+
+**LLM-провайдеры (провайдер-агностично).** `LLMClient` скрывает провайдера: за
+одним доменным методом два адаптера — `anthropic` (по умолчанию: нативный Claude,
+prompt caching) и `openai` (любой OpenAI-совместимый эндпоинт через
+`--llm-base-url`: OpenAI, Azure, шлюзы OpenRouter/Together/Groq, локальные
+Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm-model`;
+ключ из env. Логика видит только доменный метод; ошибки любого провайдера
+маппятся в `llm_*`-коды. Подробнее — `rationaldev` ADR 0001 «LLM provider-agnostic».
 
 `rra audit .` на самом `rra-audit-repo` обязан проходить собственный аудит.
 

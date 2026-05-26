@@ -35,6 +35,8 @@ E0 — каркас репозитория: `go mod init`, CLI-роутер, п�
   зависимости через интерфейсы уходят в проход B (LLM).
 - I/O изолирован в `RepoStore` / `LLMClient` / `DocsAuditor` / `ReportSink`.
   `rra-docs-another` вызывается через `DocsAuditor` (subprocess).
+- LLM провайдер-агностичен: `anthropic` (дефолт) / `openai` (любой OpenAI-совм.
+  эндпоинт через `--llm-base-url`). См. `rationaldev` ADR 0001.
 
 ## Фрейм работы с агентом
 
