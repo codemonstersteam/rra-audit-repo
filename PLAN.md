@@ -8,7 +8,7 @@
 
 Принцип нарезки: **один внешний вход = один slice = один тикет = одна ветка =
 один PR**. Внешний вход — CLI-подкоманда. Проходы B и C критерия №1 — не новые
-подкоманды, а флаг-расширения `iograph` (как тир L6c в `rra-docs`), отдельными
+подкоманды, а флаг-расширения `iograph` (как опциональные LLM-тиры в других продуктах RRA), отдельными
 поздними тикетами.
 
 ---
@@ -50,7 +50,7 @@
   `--config`, `--out`, коды возврата `0/1/2`.
 - `api-specification/report.schema.json` — классификация модулей, жёсткие/мягкие
   нарушения с `file:line` и цитатой, класс «расхождение со спекой», секция
-  критерия №2 (из `rra-docs`), метаданные прогона.
+  критерия №2 (из `rra-docs-another`), метаданные прогона.
 - `README.md` раздел **«Карта режимов отказа»**:
 
   | Интеграция | error.code | Код | Действие пользователя |
@@ -58,8 +58,8 @@
   | RepoStore | `path_not_found` / `not_a_repo` / `read_error` | 2 | проверить путь |
   | RepoStore | `clone_failed` | 2 | проверить URL/доступ (если git-источник) |
   | LLMClient | `llm_rate_limited` / `llm_unavailable` / `llm_budget_exceeded` | 2 | ретрай / позже / поднять бюджет |
-  | DocsAuditor | `docs_tool_missing` | 2 | установить `rra-docs` |
-  | DocsAuditor | `docs_failed` | 2 | смотреть вывод `rra-docs` |
+  | DocsAuditor | `docs_tool_missing` | 2 | установить `rra-docs-another` |
+  | DocsAuditor | `docs_failed` | 2 | смотреть вывод `rra-docs-another` |
 
 **Готово:** контракт зафиксирован, карта отказов покрывает все интеграции.
 
@@ -71,7 +71,7 @@
   (соответствует дисциплине) и `testdata/go-bad` (сырой `*sql.DB` в доменной
   функции, `time.Now()` в чистой функции, `gomock` в тесте логики) + базовые
   степы (запуск CLI, код возврата, поле JSON, наличие/цитата `file:line`).
-  LLM-сценарии бьют в **стаб LLM-эндпоинта**; `DocsAuditor` — в стаб `rra-docs`.
+  LLM-сценарии бьют в **стаб LLM-эндпоинта**; `DocsAuditor` — в стаб `rra-docs-another`.
 - **Сценарии** (Шаг 2): на каждую подкоманду — happy + по сценарию на режим
   отказа интеграций (`N = N_подкоманд + Σ режимы_отказа`). Пишутся до кода.
 
@@ -96,7 +96,7 @@
 |---|---|---|
 | `RepoStore` | ФС/git | `ReadSources(AuditTarget) -> ([]SourceFile, error)`, `Clone(url) -> (AuditTarget, error)` |
 | `LLMClient` | Anthropic API | `Classify(ModulePrompt) -> (Verdict, error)` |
-| `DocsAuditor` | subprocess `rra-docs` | `Audit(AuditTarget) -> (DocsReport, error)` |
+| `DocsAuditor` | subprocess `rra-docs-another` | `Audit(AuditTarget) -> (DocsReport, error)` |
 | `ReportSink` | stdout/файл | `Write(Report) -> error` |
 
 `LangModule` — **порт логики** (in-process, не интеграция), `Dependencies: —`.
@@ -115,7 +115,7 @@
 S1 первым: ставит `RepoStore` + Go `LangModule` (парсинг) + `ReportSink` и даёт
 инспекционный вывод графа. **S2 — самый тяжёлый и самый ценный**: вся статика
 прохода A. S3/S4 — флаг-расширения с LLM (только остаток), поздними тикетами.
-S5 оркеструет: проход A (критерий №1) + `DocsAuditor` (`rra-docs`, критерий №2) +
+S5 оркеструет: проход A (критерий №1) + `DocsAuditor` (`rra-docs-another`, критерий №2) +
 сборка единого отчёта и `backlog.md`. S5 не вызывает головы других слайсов —
 переиспользует их логические листья.
 

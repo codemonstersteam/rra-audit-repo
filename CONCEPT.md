@@ -6,8 +6,8 @@
 Часть продукта **Rational Repository Auditor (RRA)**. Зонтичная концепция, оба
 критерия и стратегия итераций — в репозитории `rationaldev` (`CONCEPT.md`).
 `rra-audit-repo` реализует **критерий №1** (I/O отделён от бизнес-логики) и
-служит **точкой входа**, которая собирает единый отчёт и оркеструет `rra-docs`
-для критерия №2.
+служит **точкой входа**, которая собирает единый отчёт и оркеструет
+`rra-docs-another` для критерия №2.
 
 ## Источники
 
@@ -31,7 +31,7 @@
 
 ## Критерий №1 — три прохода, дешёвое первым
 
-Как и в `rra-docs`, дорогое подключается только на остатке, который дешёвое не
+Как и в остальных продуктах RRA, дорогое подключается только на остатке, который дешёвое не
 закрыло.
 
 | Проход | Что делает | Инструмент | ИИ |
@@ -105,14 +105,15 @@ LangModule:
 **Go → TypeScript → Python → Java**. Java последней из-за аннотаций Spring/JPA,
 наследования и AOP-прокси.
 
-## Связь с rra-docs (критерий №2)
+## Связь с критерием №2 и гейтом дисциплины
 
-`rra-audit-repo` не дублирует оценку документации — он вызывает `rra-docs`.
-В полном RRA фактический граф вызовов, извлечённый критерием №1 (проходы A/B),
-— **общий источник истины** для прохода C (критерий №1) и слоя L6b
-(`rra-docs`, дисциплина-сверка). Поэтому `audit` извлекает граф один раз и
-кормит им оба критерия, а не заставляет `rra-docs` выводить граф из кода
-самостоятельно.
+`rra-audit-repo` не дублирует оценку документации — для критерия №2 он вызывает
+`rra-docs-another` (универсальная оценка качества) через `DocsAuditor`.
+
+Отдельно есть гейт дисциплины `rra-docs`: он сверяет `contracts-graph.md`
+«дока ↔ дока». `rra-audit-repo` сверяет тот же `contracts-graph.md` с фактическим
+графом вызовов кода (проход C). Это **общий источник истины** — один и тот же
+`contracts-graph.md`; `audit` извлекает граф из кода один раз.
 
 ## Продуктовая поверхность
 
@@ -121,8 +122,8 @@ rra graph     <path>            # инспекция: дерево модуле�
 rra iograph   <path>            # критерий №1, проход A (статика, без ИИ)
 rra iograph   <path> --semantic # + проход B (LLM на спорных модулях)
 rra iograph   <path> --vs-spec  # + проход C (LLM, сверка с contracts-graph.md)
-rra audit     <path>            # оба критерия: iograph + rra-docs + единый отчёт
-rra audit     <path> --docs-only# делегировать целиком в rra-docs
+rra audit     <path>            # оба критерия: iograph + rra-docs-another + единый отчёт
+rra audit     <path> --docs-only# делегировать целиком в rra-docs-another
 ```
 
 Флаги: `--lang go|ts|py|java` (по умолчанию — автоопределение),
@@ -144,7 +145,7 @@ AST, граф импортов, классификация, правила-бл�
 |---|---|---|
 | `RepoStore` | ФС / git (clone, чтение исходников) | все |
 | `LLMClient` | Anthropic API | проходы B, C |
-| `DocsAuditor` | subprocess `rra-docs` (или импорт как библиотеки) | `audit` |
+| `DocsAuditor` | subprocess `rra-docs-another` (или импорт как библиотеки) | `audit` |
 | `ReportSink` | stdout / файл | все |
 
 `rra audit .` на самом `rra-audit-repo` обязан проходить собственный аудит.
@@ -154,8 +155,12 @@ AST, граф импортов, классификация, правила-бл�
 Все репозитории — под [github.com/codemonstersteam](https://github.com/codemonstersteam/):
 
 - **`rationaldev`** — зонтичная концепция, оба критерия, каталоги I/O-маркеров.
-- **`rra-docs`** — критерий №2 как самостоятельный продукт; вызывается отсюда.
+- **`rra-docs`** — гейт соответствия дисциплине (докум. сторона); делит с этим
+  репо источник истины `contracts-graph.md`.
   [github.com/codemonstersteam/rra-docs](https://github.com/codemonstersteam/rra-docs)
+- **`rra-docs-another`** — критерий №2: универсальная оценка качества документации;
+  вызывается отсюда через `DocsAuditor`.
+  [github.com/codemonstersteam/rra-docs-another](https://github.com/codemonstersteam/rra-docs-another)
 - **`rra-audit-repo`** (этот репозиторий) — критерий №1 + точка входа + отчёт.
   [github.com/codemonstersteam/rra-audit-repo](https://github.com/codemonstersteam/rra-audit-repo)
 

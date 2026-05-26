@@ -4,7 +4,7 @@
 
 **rra-audit-repo** — точка входа полного аудита репозитория: критерий №1
 (I/O отделён от бизнес-логики, детектор по языкам Go→TS→Python→Java) +
-оркестрация критерия №2 (`rra-docs`). Зонтичная концепция — `rationaldev/CONCEPT.md`.
+оркестрация критерия №2 (`rra-docs-another`). Зонтичная концепция — `rationaldev/CONCEPT.md`.
 
 ## Статус модулей
 
@@ -34,7 +34,7 @@ E0 — каркас репозитория: `go mod init`, CLI-роутер, п�
 - Проход A для Go — на уровне `go/parser` (без `go/types`/`go list`); скрытые
   зависимости через интерфейсы уходят в проход B (LLM).
 - I/O изолирован в `RepoStore` / `LLMClient` / `DocsAuditor` / `ReportSink`.
-  `rra-docs` вызывается через `DocsAuditor` (subprocess).
+  `rra-docs-another` вызывается через `DocsAuditor` (subprocess).
 
 ## Фрейм работы с агентом
 
