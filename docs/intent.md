@@ -8,7 +8,7 @@
 
 Точка входа полного RRA (CLI/HTTP). Критерий №1 реализуется по языкам отдельными
 языковыми модулями (каталог I/O-маркеров и AST-парсер на язык), порядок итераций:
-Go → TypeScript → Python → Java. Детали — `rationaldev/CONCEPT.md`, критерий №1.
+Go → TypeScript → Python → Java. Детали — `rra/CONCEPT.md`, критерий №1.
 
 ## Не-цели
 

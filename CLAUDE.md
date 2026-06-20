@@ -4,7 +4,7 @@
 
 **rra-audit-repo** — точка входа полного аудита репозитория: критерий №1
 (I/O отделён от бизнес-логики, детектор по языкам Go→TS→Python→Java) +
-оркестрация критерия №2 (`rra-docs-another`). Зонтичная концепция — `rationaldev/CONCEPT.md`.
+оркестрация критерия №2 (`rra-docs-another`). Зонтичная концепция — `rra/CONCEPT.md`.
 
 ## Статус модулей
 
@@ -36,7 +36,7 @@ E0 — каркас репозитория: `go mod init`, CLI-роутер, п�
 - I/O изолирован в `RepoStore` / `LLMClient` / `DocsAuditor` / `ReportSink`.
   `rra-docs-another` вызывается через `DocsAuditor` (subprocess).
 - LLM провайдер-агностичен: `anthropic` (дефолт) / `openai` (любой OpenAI-совм.
-  эндпоинт через `--llm-base-url`). См. `rationaldev` ADR 0001.
+  эндпоинт через `--llm-base-url`). См. `rra` ADR 0001.
 
 ## Фрейм работы с агентом
 

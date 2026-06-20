@@ -4,7 +4,7 @@
 > вопрос: **«I/O отделён от бизнес-логики — и согласуется ли это с документацией?»**
 
 Часть продукта **Rational Repository Auditor (RRA)**. Зонтичная концепция, оба
-критерия и стратегия итераций — в репозитории `rationaldev` (`CONCEPT.md`).
+критерия и стратегия итераций — в репозитории `rra` (`CONCEPT.md`).
 `rra-audit-repo` реализует **критерий №1** (I/O отделён от бизнес-логики) и
 служит **точкой входа**, которая собирает единый отчёт и оркеструет
 `rra-docs-another` для критерия №2.
@@ -16,7 +16,7 @@
 - https://codemonsters.team/blog/2026/04/25/testing-mythology-component-tests/
 
 Нормативный источник по обоим критериям и каталогам I/O-маркеров по языкам —
-`rationaldev/CONCEPT.md`.
+`rra/CONCEPT.md`.
 
 ## Позиционирование
 
@@ -42,7 +42,7 @@
 
 ### Проход A — статика (без ИИ), 70–80% случаев бесплатно
 
-Для каждого языка ведётся два каталога (из `rationaldev/CONCEPT.md`):
+Для каждого языка ведётся два каталога (из `rra/CONCEPT.md`):
 
 - **Каталог I/O-маркеров** — пакеты и типы внешнего мира (для Go: `net/http`,
   `database/sql`, `os`, `time.Now`, `math/rand`, сырые `*sql.DB`/`*http.Client`
@@ -101,7 +101,7 @@ LangModule:
   DetectHiddenState(ast)-> []Violation
 ```
 
-Порядок итераций (один язык = одна эпопея, из `rationaldev/CONCEPT.md`):
+Порядок итераций (один язык = одна эпопея, из `rra/CONCEPT.md`):
 **Go → TypeScript → Python → Java**. Java последней из-за аннотаций Spring/JPA,
 наследования и AOP-прокси.
 
@@ -154,7 +154,7 @@ prompt caching) и `openai` (любой OpenAI-совместимый эндпо
 `--llm-base-url`: OpenAI, Azure, шлюзы OpenRouter/Together/Groq, локальные
 Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm-model`;
 ключ из env. Логика видит только доменный метод; ошибки любого провайдера
-маппятся в `llm_*`-коды. Подробнее — `rationaldev` ADR 0001 «LLM provider-agnostic».
+маппятся в `llm_*`-коды. Подробнее — `rra` ADR 0001 «LLM provider-agnostic».
 
 `rra audit .` на самом `rra-audit-repo` обязан проходить собственный аудит.
 
@@ -162,7 +162,7 @@ Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm
 
 Все репозитории — под [github.com/codemonstersteam](https://github.com/codemonstersteam/):
 
-- **`rationaldev`** — зонтичная концепция, оба критерия, каталоги I/O-маркеров.
+- **`rra`** — зонтичная концепция, оба критерия, каталоги I/O-маркеров.
 - **`rra-docs`** — гейт соответствия дисциплине (докум. сторона); делит с этим
   репо источник истины `contracts-graph.md`.
   [github.com/codemonstersteam/rra-docs](https://github.com/codemonstersteam/rra-docs)

@@ -42,7 +42,7 @@ S3/S4. S5 оркеструет критерий №1 + `rra-docs-another` (кр�
 
 ## E4. TypeScript-модуль
 
-Новый `LangModule` (ts-morph), каталоги TS из `rationaldev/CONCEPT.md`,
+Новый `LangModule` (ts-morph), каталоги TS из `rra/CONCEPT.md`,
 особенности: path-alias, barrel/re-export, decorators (NestJS), DOM-маркеры.
 Снэпшоты против `ts-good`/`ts-bad`.
 
